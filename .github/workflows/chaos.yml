@@ -1,0 +1,46 @@
+name: Nightly chaos test
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: Jobs to submit
+        default: '3000'
+      kills:
+        description: Max worker kills
+        default: '20'
+
+jobs:
+  chaos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build images
+        run: docker compose build api worker
+      - name: Run chaos test (fails the build on any lost or duplicated job)
+        run: >
+          python chaos/chaos_test.py
+          --jobs ${{ inputs.jobs || '3000' }}
+          --workers 5
+          --kill-interval 5
+          --max-kills ${{ inputs.kills || '20' }}
+          --kafka-restart
+          --output chaos/results/nightly.json
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chaos-results
+          path: chaos/results/
+      - name: Service logs on failure
+        if: failure()
+        run: docker compose logs --tail 300 api worker kafka
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

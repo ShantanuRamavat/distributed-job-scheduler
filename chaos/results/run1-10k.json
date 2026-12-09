@@ -1,0 +1,169 @@
+{
+  "jobsSubmitted": 10000,
+  "jobsInDb": 10000,
+  "byStatus": {
+    "SUCCEEDED": 10000
+  },
+  "results": 10000,
+  "attempts": 10564,
+  "leaseExpiredAttempts": 39,
+  "lost": 0,
+  "duplicated": 0,
+  "checks": {
+    "nonTerminal": 0,
+    "succeededWithoutResult": 0,
+    "resultWithoutSuccess": 0,
+    "ledgerDuplicates": 0,
+    "ledgerMissing": 0,
+    "ledgerOrphans": 0,
+    "deadWithoutReason": 0
+  },
+  "kills": 16,
+  "killsThatInterruptedJobs": 7,
+  "meanRecoveryS": 156.03,
+  "p95RecoveryS": 344.6,
+  "maxRecoveryS": 432.02,
+  "wallClockS": 1428.7,
+  "jobsPerMinute": 420.0,
+  "perKill": [
+    {
+      "container": "b5cd44a03900",
+      "hostname": "b5cd44a03900",
+      "killedAt": 1796710447.491508,
+      "jobsInterrupted": 8,
+      "maxRecoveryS": 344.6,
+      "meanRecoveryS": 202.49
+    },
+    {
+      "container": "2fae19dd0a48",
+      "hostname": "2fae19dd0a48",
+      "killedAt": 1796710536.904151,
+      "jobsInterrupted": 7,
+      "maxRecoveryS": 340.13,
+      "meanRecoveryS": 130.21
+    },
+    {
+      "container": "ae6dd67e6e9d",
+      "hostname": "ae6dd67e6e9d",
+      "killedAt": 1796710629.038759,
+      "jobsInterrupted": 8,
+      "maxRecoveryS": 274.71,
+      "meanRecoveryS": 48.23
+    },
+    {
+      "container": "db2adb72265e",
+      "hostname": "db2adb72265e",
+      "killedAt": 1796710717.365255,
+      "jobsInterrupted": 7,
+      "maxRecoveryS": 432.02,
+      "meanRecoveryS": 144.49
+    },
+    {
+      "container": "dcea0bcaa1b2",
+      "hostname": "dcea0bcaa1b2",
+      "killedAt": 1796710827.423477,
+      "jobsInterrupted": 1,
+      "maxRecoveryS": 418.9,
+      "meanRecoveryS": 418.9
+    },
+    {
+      "container": "65393ed3e138",
+      "hostname": "65393ed3e138",
+      "killedAt": 1796710918.444196,
+      "jobsInterrupted": 7,
+      "maxRecoveryS": 212.36,
+      "meanRecoveryS": 212.04
+    },
+    {
+      "container": "36190d3e9aec",
+      "hostname": "36190d3e9aec",
+      "killedAt": 1796711011.342634,
+      "jobsInterrupted": 1,
+      "maxRecoveryS": 253.43,
+      "meanRecoveryS": 253.43
+    },
+    {
+      "container": "e68f8cafe7f1",
+      "hostname": "e68f8cafe7f1",
+      "killedAt": 1796711108.695548,
+      "jobsInterrupted": 0,
+      "maxRecoveryS": null,
+      "meanRecoveryS": null
+    },
+    {
+      "container": "ee1cbb8351b3",
+      "hostname": "ee1cbb8351b3",
+      "killedAt": 1796711202.664778,
+      "jobsInterrupted": 0,
+      "maxRecoveryS": null,
+      "meanRecoveryS": null
+    },
+    {
+      "container": "968bcc3d8e3d",
+      "hostname": "968bcc3d8e3d",
+      "killedAt": 1796711290.297201,
+      "jobsInterrupted": 0,
+      "maxRecoveryS": null,
+      "meanRecoveryS": null
+    },
+    {
+      "container": "7f5b5d0fe136",
+      "hostname": "7f5b5d0fe136",
+      "killedAt": 1796711379.209298,
+      "jobsInterrupted": 0,
+      "maxRecoveryS": null,
+      "meanRecoveryS": null
+    },
+    {
+      "container": "33e71c99d127",
+      "hostname": "33e71c99d127",
+      "killedAt": 1796711479.929544,
+      "jobsInterrupted": 0,
+      "maxRecoveryS": null,
+      "meanRecoveryS": null
+    },
+    {
+      "container": "245e0315a298",
+      "hostname": "245e0315a298",
+      "killedAt": 1796711565.266835,
+      "jobsInterrupted": 0,
+      "maxRecoveryS": null,
+      "meanRecoveryS": null
+    },
+    {
+      "container": "226db45d83a4",
+      "hostname": "226db45d83a4",
+      "killedAt": 1796711651.021924,
+      "jobsInterrupted": 0,
+      "maxRecoveryS": null,
+      "meanRecoveryS": null
+    },
+    {
+      "container": "ddd3b05d5310",
+      "hostname": "ddd3b05d5310",
+      "killedAt": 1796711734.486152,
+      "jobsInterrupted": 0,
+      "maxRecoveryS": null,
+      "meanRecoveryS": null
+    },
+    {
+      "container": "fdbf92f28d8e",
+      "hostname": "fdbf92f28d8e",
+      "killedAt": 1796711833.527262,
+      "jobsInterrupted": 0,
+      "maxRecoveryS": null,
+      "meanRecoveryS": null
+    }
+  ],
+  "runId": "20261208-010739-e466",
+  "workers": 5,
+  "concurrencyPerWorker": 8,
+  "lease": "10s",
+  "heartbeat": "2s",
+  "failRate": 0.05,
+  "kafkaRestarted": true,
+  "toxiproxy": false,
+  "postgresSynchronousCommit": "off",
+  "clientSubmitRetries": 0,
+  "chaosErrors": []
+}

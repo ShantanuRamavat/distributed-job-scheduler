@@ -1,0 +1,13 @@
+# Used by chaos_test.py --toxiproxy: workers reach PostgreSQL through Toxiproxy, which adds latency.
+services:
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+    ports: ["${TOXIPROXY_PORT:-8474}:8474"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  worker:
+    environment:
+      DB_URL: jdbc:postgresql://toxiproxy:5433/scheduler
+    depends_on:
+      toxiproxy: { condition: service_started }

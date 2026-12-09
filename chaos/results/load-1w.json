@@ -1,0 +1,43 @@
+{
+  "jobsSubmitted": 3000,
+  "jobsInDb": 3000,
+  "byStatus": {
+    "SUCCEEDED": 3000
+  },
+  "results": 3000,
+  "attempts": 3000,
+  "leaseExpiredAttempts": 0,
+  "lost": 0,
+  "duplicated": 0,
+  "checks": {
+    "nonTerminal": 0,
+    "succeededWithoutResult": 0,
+    "resultWithoutSuccess": 0,
+    "ledgerDuplicates": 0,
+    "ledgerMissing": 0,
+    "ledgerOrphans": 0,
+    "deadWithoutReason": 0
+  },
+  "kills": 0,
+  "killsThatInterruptedJobs": 0,
+  "meanDetectionS": null,
+  "maxDetectionS": null,
+  "meanRecoveryS": null,
+  "p95RecoveryS": null,
+  "maxRecoveryS": null,
+  "wallClockS": 465.3,
+  "jobsPerMinute": 386.8,
+  "perKill": [],
+  "runId": "20261208-210220-b576",
+  "workers": 1,
+  "concurrencyPerWorker": 8,
+  "lease": "10s",
+  "heartbeat": "2s",
+  "failRate": 0.0,
+  "kafkaRestarted": false,
+  "toxiproxy": false,
+  "postgresSynchronousCommit": "off",
+  "clientSubmitRetries": 0,
+  "chaosErrors": [],
+  "killsSkippedPoolLow": 0
+}

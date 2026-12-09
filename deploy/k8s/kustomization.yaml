@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: jobsched
+resources:
+  - namespace.yaml
+  - config.yaml
+  - postgres.yaml
+  - kafka.yaml
+  - api.yaml
+  - worker.yaml
+  - dashboard.yaml
+# Stretch: autoscale workers on Kafka lag (requires KEDA installed in the cluster).
+#  - keda-scaledobject.yaml

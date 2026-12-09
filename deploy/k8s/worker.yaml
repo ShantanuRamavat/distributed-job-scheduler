@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: worker }
+  template:
+    metadata:
+      labels: { app: worker }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: /actuator/prometheus
+        prometheus.io/port: "8081"
+    spec:
+      # Longer than worker.shutdown-grace so in-flight jobs can finish or be released.
+      terminationGracePeriodSeconds: 40
+      containers:
+        - name: worker
+          image: ghcr.io/OWNER/jobsched-worker:latest
+          envFrom:
+            - configMapRef: { name: scheduler-config }
+            - secretRef: { name: scheduler-db }
+          ports: [{ containerPort: 8081 }]
+          readinessProbe:
+            httpGet: { path: /actuator/health, port: 8081 }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 500m, memory: 384Mi }
+            limits: { memory: 512Mi }

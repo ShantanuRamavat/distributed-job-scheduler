@@ -1,0 +1,31 @@
+# Stretch goal: scale workers on Kafka consumer lag. Requires KEDA (https://keda.sh).
+# One trigger per priority topic; KEDA scales to the largest recommendation.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker
+spec:
+  scaleTargetRef:
+    name: worker
+  minReplicaCount: 1
+  maxReplicaCount: 6   # more consumers than partitions (6 per topic) would sit idle
+  cooldownPeriod: 120
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka:9092
+        consumerGroup: scheduler-workers-high
+        topic: jobs.high
+        lagThreshold: "20"
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka:9092
+        consumerGroup: scheduler-workers-normal
+        topic: jobs.normal
+        lagThreshold: "50"
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka:9092
+        consumerGroup: scheduler-workers-low
+        topic: jobs.low
+        lagThreshold: "100"

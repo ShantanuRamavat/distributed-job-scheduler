@@ -18,7 +18,7 @@ spec:
       terminationGracePeriodSeconds: 40
       containers:
         - name: worker
-          image: ghcr.io/OWNER/jobsched-worker:latest
+          image: ghcr.io/shantanuramavat/jobsched-worker:latest
           envFrom:
             - configMapRef: { name: scheduler-config }
             - secretRef: { name: scheduler-db }

@@ -1,7 +1,7 @@
 # Fault-Tolerant Distributed Job Scheduler
 
-[![CI](https://github.com/OWNER/distributed-job-scheduler/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/distributed-job-scheduler/actions/workflows/ci.yml)
-[![Nightly chaos test](https://github.com/OWNER/distributed-job-scheduler/actions/workflows/chaos.yml/badge.svg)](https://github.com/OWNER/distributed-job-scheduler/actions/workflows/chaos.yml)
+[![CI](https://github.com/ShantanuRamavat/distributed-job-scheduler/actions/workflows/ci.yml/badge.svg)](https://github.com/ShantanuRamavat/distributed-job-scheduler/actions/workflows/ci.yml)
+[![Nightly chaos test](https://github.com/ShantanuRamavat/distributed-job-scheduler/actions/workflows/chaos.yml/badge.svg)](https://github.com/ShantanuRamavat/distributed-job-scheduler/actions/workflows/chaos.yml)
 
 **A job scheduler that runs long tasks on a pool of workers and records exactly one result per job, even when workers are SIGKILLed mid-job.** Java 21 · Spring Boot 3 · Kafka (KRaft) · PostgreSQL 16 · React + TypeScript.
 
@@ -175,7 +175,7 @@ deploy/      Prometheus, Grafana, Kubernetes manifests (+ KEDA ScaledObject, str
 
 ## Kubernetes
 
-`kubectl apply -k deploy/k8s` (replace `OWNER` in the image names). Workers get a termination grace
+`kubectl apply -k deploy/k8s` (images are pulled from `ghcr.io/shantanuramavat`). Workers get a termination grace
 period longer than their shutdown grace so jobs finish or are released. `keda-scaledobject.yaml`
 scales workers on Kafka consumer lag (requires KEDA).
 

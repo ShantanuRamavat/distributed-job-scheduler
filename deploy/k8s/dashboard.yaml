@@ -20,5 +20,5 @@ spec:
     spec:
       containers:
         - name: dashboard
-          image: ghcr.io/OWNER/jobsched-dashboard:latest
+          image: ghcr.io/shantanuramavat/jobsched-dashboard:latest
           ports: [{ containerPort: 80 }]

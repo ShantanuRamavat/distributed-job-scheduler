@@ -1,0 +1,9 @@
+**/build
+**/.gradle
+**/node_modules
+dashboard/dist
+.git
+.idea
+.vscode
+chaos/results
+*.pdf

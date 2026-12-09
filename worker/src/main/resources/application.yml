@@ -1,0 +1,51 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: scheduler-worker
+  main:
+    banner-mode: off
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/scheduler}
+    username: ${DB_USER:scheduler}
+    password: ${DB_PASSWORD:scheduler}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:12}
+      connection-timeout: 5000
+  flyway:
+    enabled: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      properties:
+        session.timeout.ms: 10000
+        heartbeat.interval.ms: 3000
+        max.poll.interval.ms: 300000
+
+worker:
+  id: ${WORKER_ID:}
+  concurrency: ${WORKER_CONCURRENCY:8}
+  lease: ${WORKER_LEASE:15s}
+  heartbeat-interval: ${WORKER_HEARTBEAT:3s}
+  shutdown-grace: ${WORKER_SHUTDOWN_GRACE:20s}
+
+ml-eval:
+  gateway-url: ${ML_GATEWAY_URL:}
+  api-key: ${ML_GATEWAY_API_KEY:}
+  model: ${ML_GATEWAY_MODEL:default}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{24} jobId=%X{jobId:-} attempt=%X{attempt:-} - %msg%n"
+  level:
+    org.apache.kafka: WARN
